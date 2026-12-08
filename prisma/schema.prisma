@@ -461,6 +461,17 @@ model Newsletter {
   unsubscribedAt DateTime?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
+
+  // Drop alerts consent evidence (policy pack v1.1). A subscriber is active
+  // only when confirmedAt is set and unsubscribedAt is null. Rows created
+  // before double opt-in have no consent record and are not marketable.
+  consentVersion        String?
+  consentSource         String?
+  consentAt             DateTime?
+  confirmedAt           DateTime?
+  confirmTokenHash      String?   @unique
+  confirmTokenExpiresAt DateTime?
+  unsubscribeToken      String?   @unique
 }
 
 // ── Import ───────────────────────────────────────

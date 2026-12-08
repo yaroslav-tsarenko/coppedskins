@@ -2,11 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
-import { generateUniqueNewsletterCode, NEWSLETTER_DISCOUNT_PERCENT } from "@/lib/discounts";
 import { DROP_ALERTS_CONSENT_VERSION } from "@/lib/drop-alerts";
+import {
+  CONFIRM_TOKEN_TTL_MS,
+  RESEND_COOLDOWN_MS,
+  hashToken,
+  isActiveSubscriber,
+  newToken,
+  purgeExpiredPending,
+  sendConfirmationEmail,
+} from "@/lib/drop-alerts-server";
 
-// Drop alerts is marketing email: a subscription is created only with the
-// separate opt-in from the form, against the current consent wording.
+// Drop alerts is marketing email: a request is accepted only with the
+// separate opt-in from the form, against the current consent wording. The
+// subscription stays pending until the address owner confirms it (UI-10).
 const schema = z.object({
   email: z.string().email(),
   consent: z.literal(true),
@@ -14,71 +23,63 @@ const schema = z.object({
   source: z.string().max(40).optional(),
 });
 
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { email } = schema.parse(body);
-    const normalizedEmail = email.trim().toLowerCase();
+// Same answer whether the address is new, pending or already active, so the
+// endpoint does not reveal who is subscribed.
+const pendingResponse = () => NextResponse.json({ ok: true, status: "pending" });
 
+export async function POST(request: NextRequest) {
+  let parsed: z.infer<typeof schema>;
+  try {
+    parsed = schema.parse(await request.json());
+  } catch {
+    return NextResponse.json(
+      { error: "A valid email and a ticked Drop alerts consent box are required" },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const email = parsed.email.trim().toLowerCase();
     const sessionUser = await getSessionUser();
     const userId = sessionUser?.id ?? null;
 
-    const existing = await prisma.newsletter.findUnique({ where: { email: normalizedEmail } });
+    await purgeExpiredPending();
+
+    const existing = await prisma.newsletter.findUnique({ where: { email } });
+    if (existing && isActiveSubscriber(existing)) return pendingResponse();
+    if (existing?.consentAt && Date.now() - existing.consentAt.getTime() < RESEND_COOLDOWN_MS) {
+      return pendingResponse();
+    }
+
+    const token = newToken();
+    const data = {
+      consentVersion: parsed.consentVersion,
+      consentSource: parsed.source ?? "footer",
+      consentAt: new Date(),
+      confirmTokenHash: hashToken(token),
+      confirmTokenExpiresAt: new Date(Date.now() + CONFIRM_TOKEN_TTL_MS),
+    };
+
+    // userId is unique: link the signed-in user only if no other row has it.
+    const canLinkUser =
+      userId !== null && !(await prisma.newsletter.findUnique({ where: { userId } }));
 
     if (existing) {
-      const updates: { unsubscribedAt: Date | null; userId?: string } = { unsubscribedAt: null };
-      if (userId && !existing.userId) updates.userId = userId;
-      const refreshed = await prisma.newsletter.update({
-        where: { email: normalizedEmail },
-        data: updates,
-      });
-
-      if (userId) {
-        await prisma.user.update({
-          where: { id: userId },
-          data: { newsletterSubscribed: true },
-        }).catch(() => null);
-      }
-
-      return NextResponse.json({
-        ok: true,
-        alreadySubscribed: true,
-        discountCode: refreshed.discountCode,
-        discountPercent: NEWSLETTER_DISCOUNT_PERCENT,
-        discountUsed: refreshed.discountUsed,
-      });
+      const linkUser = canLinkUser && !existing.userId ? { userId } : {};
+      await prisma.newsletter.update({ where: { email }, data: { ...data, ...linkUser } });
+    } else {
+      await prisma.newsletter.create({ data: { email, userId: canLinkUser ? userId : null, ...data } });
     }
 
-    const discountCode = await generateUniqueNewsletterCode();
-    const created = await prisma.newsletter.create({
-      data: {
-        email: normalizedEmail,
-        userId,
-        discountCode,
-      },
-    });
-
-    if (userId) {
-      await prisma.user.update({
-        where: { id: userId },
-        data: { newsletterSubscribed: true },
-      }).catch(() => null);
-    }
-
-    return NextResponse.json({
-      ok: true,
-      alreadySubscribed: false,
-      discountCode: created.discountCode,
-      discountPercent: NEWSLETTER_DISCOUNT_PERCENT,
-      discountUsed: false,
-    }, { status: 201 });
-  } catch (error) {
-    if (error instanceof z.ZodError) {
+    const sent = await sendConfirmationEmail(email, token);
+    if (!sent) {
       return NextResponse.json(
-        { error: "A valid email and a ticked Drop alerts consent box are required" },
-        { status: 400 },
+        { error: "We couldn't send the confirmation email. Try again later or contact us." },
+        { status: 502 },
       );
     }
+    return pendingResponse();
+  } catch (error) {
     console.error("Newsletter subscribe error:", error);
     return NextResponse.json({ error: "Subscription failed" }, { status: 500 });
   }

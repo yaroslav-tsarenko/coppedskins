@@ -140,8 +140,13 @@ function DropAlerts() {
         }),
       });
       if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
         setState("error");
-        setMessage("That didn't go through. Check the address and try again.");
+        setMessage(
+          res.status === 400
+            ? "That didn't go through. Check the address and try again."
+            : data.error || "Something went wrong. Try again in a moment.",
+        );
         return;
       }
       setState("done");
@@ -154,7 +159,8 @@ function DropAlerts() {
   if (state === "done") {
     return (
       <p className="inline-flex items-center gap-2 bg-[color:var(--color-primary)] px-3 py-2.5 text-[13px] font-bold text-[color:var(--color-primary-ink)]">
-        <Check size={15} /> You&apos;re on the list.
+        <Check size={15} className="shrink-0" /> Check your inbox to confirm your Drop alerts subscription. You
+        will not receive promotional emails until you confirm.
       </p>
     );
   }
