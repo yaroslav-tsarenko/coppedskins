@@ -8,6 +8,7 @@ import { ArrowRight, Mail, ShieldCheck, ChevronDown, Globe, Check } from "lucide
 import Image from "next/image";
 import { CoppedskinsLogo } from "../CoppedskinsLogo";
 import { brand, brandAddressLine } from "@/lib/brand";
+import { DROP_ALERTS_CONSENT_TEXT, DROP_ALERTS_CONSENT_VERSION } from "@/lib/drop-alerts";
 import { useCurrency } from "@/providers/CurrencyProvider";
 import { Sticker } from "@/components/ui/Sticker";
 import visaLogo from "@/assets/visa.svg";
@@ -109,23 +110,34 @@ function LinkGroup({ group }: { group: Group }) {
   );
 }
 
-/** Drop alerts. Posts to the same newsletter endpoint the rest of the site
- *  uses; the only promise made is the one the endpoint keeps. */
+/** Drop alerts. Marketing email needs its own unticked opt-in (policy pack
+ *  v1.1, UI-09); the endpoint rejects a request without it. */
 function DropAlerts() {
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim()) return;
+    if (!consent) {
+      setState("error");
+      setMessage("Tick the box to confirm you want Drop alerts.");
+      return;
+    }
     setState("busy");
     setMessage(null);
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({
+          email: email.trim(),
+          consent: true,
+          consentVersion: DROP_ALERTS_CONSENT_VERSION,
+          source: "footer",
+        }),
       });
       if (!res.ok) {
         setState("error");
@@ -167,9 +179,31 @@ function DropAlerts() {
           disabled={state === "busy"}
           className="shrink-0 bg-[color:var(--color-primary)] px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--color-primary-ink)] transition-colors hover:bg-[color:var(--color-primary-hover)] hover:text-[color:var(--color-primary-fg)] disabled:opacity-60"
         >
-          {state === "busy" ? "…" : "Subscribe"}
+          {state === "busy" ? "…" : "Subscribe to Drop alerts"}
         </button>
       </div>
+      <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-[color:var(--color-text-secondary)]">
+        <input
+          type="checkbox"
+          checked={consent}
+          onChange={(e) => {
+            setConsent(e.target.checked);
+            if (e.target.checked && state === "error") {
+              setState("idle");
+              setMessage(null);
+            }
+          }}
+          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[color:var(--color-line)] accent-[color:var(--color-primary)]"
+        />
+        <span>{DROP_ALERTS_CONSENT_TEXT}</span>
+      </label>
+      <p className="mt-2 text-[12px] text-[color:var(--color-text-tertiary)]">
+        Optional. No purchase required. Read our{" "}
+        <Link href="/policies/privacy" className="text-[color:var(--color-primary)] hover:underline">
+          Privacy Policy
+        </Link>{" "}
+        for details about your information and choices.
+      </p>
       {message ? (
         <p className="mt-2 text-[12px] text-[color:var(--color-danger)]">{message}</p>
       ) : null}
@@ -211,7 +245,7 @@ export function Footer() {
         <div className="lg:pb-2">
           <span className="microlabel text-[color:var(--color-text)]">Drop alerts</span>
           <p className="mb-4 mt-2 text-[13.5px] text-[color:var(--color-text-secondary)]">
-            First dibs on new stock. Zero spam.
+            New CS2 skins, stock updates and Coppedskins offers by email.
           </p>
           <DropAlerts />
           <Link

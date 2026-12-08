@@ -3,8 +3,16 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { generateUniqueNewsletterCode, NEWSLETTER_DISCOUNT_PERCENT } from "@/lib/discounts";
+import { DROP_ALERTS_CONSENT_VERSION } from "@/lib/drop-alerts";
 
-const schema = z.object({ email: z.string().email() });
+// Drop alerts is marketing email: a subscription is created only with the
+// separate opt-in from the form, against the current consent wording.
+const schema = z.object({
+  email: z.string().email(),
+  consent: z.literal(true),
+  consentVersion: z.literal(DROP_ALERTS_CONSENT_VERSION),
+  source: z.string().max(40).optional(),
+});
 
 export async function POST(request: NextRequest) {
   try {
@@ -66,7 +74,10 @@ export async function POST(request: NextRequest) {
     }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "A valid email and a ticked Drop alerts consent box are required" },
+        { status: 400 },
+      );
     }
     console.error("Newsletter subscribe error:", error);
     return NextResponse.json({ error: "Subscription failed" }, { status: 500 });
