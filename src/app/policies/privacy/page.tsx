@@ -6,7 +6,7 @@ export const metadata = { title: "Privacy Policy — Coppedskins" };
 
 export default function PrivacyPolicyPage() {
   return (
-    <PolicyLayout title="Privacy Policy" lastUpdated="17 September 2026">
+    <PolicyLayout title="Privacy Policy" lastUpdated="8 December 2026">
       <h2>1. Who is responsible for your information</h2>
       <p>
         <strong>{brand.company.legalName}</strong>, company number <strong>{brand.company.number}</strong>, of{" "}
@@ -66,6 +66,14 @@ export default function PrivacyPolicyPage() {
             </td>
           </tr>
           <tr>
+            <td>Subscription information</td>
+            <td>
+              Email address, subscription status, the wording and version of your marketing choice, when and how you
+              subscribed, and records of confirmation, withdrawal or objection. Limited delivery, bounce or complaint
+              information may also be processed to administer the mailing list.
+            </td>
+          </tr>
+          <tr>
             <td>Agreement records</td>
             <td>
               The version of purchase terms accepted and the record of any request for immediate supply and
@@ -82,8 +90,8 @@ export default function PrivacyPolicyPage() {
 
       <h2>3. Where information comes from</h2>
       <p>
-        We obtain information from you when you create an account, provide delivery details, place an order or
-        communicate with us. Technical records arise from your use of the website.
+        We obtain information from you when you create an account, provide delivery details, place an order,
+        subscribe to Drop alerts or communicate with us. Technical records arise from your use of the website.
       </p>
       <p>
         We also receive information needed to administer a transaction from parties involved in payment processing
@@ -125,6 +133,17 @@ export default function PrivacyPolicyPage() {
             <td>Our legitimate interests in resolving disputes and protecting legal rights.</td>
           </tr>
           <tr>
+            <td>Send Drop alerts and promotional emails you have chosen to receive</td>
+            <td>Your consent, which you can withdraw at any time.</td>
+          </tr>
+          <tr>
+            <td>Record marketing permission and maintain an unsubscribe or suppression record</td>
+            <td>
+              Compliance with applicable marketing and data-protection obligations, and our legitimate interest in
+              demonstrating permission and preventing unwanted messages.
+            </td>
+          </tr>
+          <tr>
             <td>Record agreement to terms and immediate supply</td>
             <td>
               Contract administration and our legitimate interest in demonstrating the transaction agreed;
@@ -142,27 +161,51 @@ export default function PrivacyPolicyPage() {
         privacy consent.
       </p>
 
-      <h2>5. Service messages and marketing</h2>
+      <h2>5. Service messages, Drop alerts and marketing</h2>
       <p>
-        We use your contact details for account administration, order confirmations, delivery updates, security
-        notices, support and other necessary service communications.
+        We send account, purchase, delivery, security and support messages where needed to provide our services.
+        These are separate from optional marketing.
       </p>
       <p>
-        We do not send marketing newsletters or promotional email campaigns, and we do not use advertising cookies
-        or marketing analytics on the website. Essential operational and security records are distinct from
-        marketing analytics.
+        <strong>Drop alerts is our optional email subscription.</strong> If you choose to subscribe,{" "}
+        {brand.company.legalName}, trading as Coppedskins, will use your email address to send news about newly listed
+        CS2 skins, stock updates, offers and other Coppedskins promotions. Our legal basis for sending these emails is
+        your consent.
       </p>
       <p>
-        If we introduce an optional use of personal information in the future, we will first provide the relevant
-        information and establish the required legal basis, including consent where required.
+        Subscribing is not a condition of creating an account, buying an item or receiving support. We do not
+        automatically add customers to marketing lists because they register, make a purchase, accept our Terms or
+        receive a service email. The subscription form explains what you are signing up for and asks for a separate,
+        affirmative choice.
+      </p>
+      <p>
+        You can withdraw consent or object to direct marketing at any time by using the unsubscribe link included in
+        each promotional email or by contacting {brand.contact.email}. You do not need to sign in or pay a fee to
+        unsubscribe. We will stop marketing to you when you withdraw consent. Withdrawal does not affect the
+        lawfulness of messages sent before withdrawal, your account or your purchases. Necessary service messages may
+        continue.
+      </p>
+      <p>
+        We keep a limited record of your choice to demonstrate permission and avoid sending unwanted marketing. After
+        you unsubscribe, your address or another suitable identifier may remain on a suppression list for that
+        purpose; it will not be used to continue promotions. We will not ask you to explain why you are
+        unsubscribing.
+      </p>
+      <p>
+        We do not use advertising cookies or website analytics. Drop alerts does not use tracking pixels to measure
+        email opens or personalised tracking of link clicks. Routine sending, delivery-failure and unsubscribe records
+        are used to administer the subscription rather than to build a behavioural profile. Consent to receive email
+        is not consent to device tracking.
       </p>
 
       <h2>6. Who may receive information</h2>
       <p>We share information only as needed for a relevant purpose, including with these categories of recipients:</p>
       <ul>
         <li>
-          Providers supporting website hosting, infrastructure, account functionality, transactional email and
-          technical security.
+          Providers supporting website hosting, infrastructure, account functionality, transactional email, marketing
+          email delivery, subscription and unsubscribe management, and technical security. Providers sending Drop
+          alerts receive only information needed to administer that service; subscribing does not authorise their own
+          unrelated marketing.
         </li>
         <li>
           Payment processors, acquiring institutions, card issuers and card networks involved in authorising a
@@ -223,6 +266,12 @@ export default function PrivacyPolicyPage() {
           resolve delivery or payment disputes.
         </li>
         <li>
+          Subscription contact information is retained while you remain subscribed and the mailing list serves its
+          stated purpose. We review inactive subscription records and remove information no longer needed. After
+          withdrawal, active marketing use stops; only proportionate consent evidence and suppression information are
+          retained for as long as needed to demonstrate compliance, handle relevant claims and honour your choice.
+        </li>
+        <li>
           Support records are retained while an issue is open and for a proportionate period afterwards, considering
           the nature of the issue and any continuing claim.
         </li>
@@ -275,6 +324,10 @@ export default function PrivacyPolicyPage() {
       </p>
 
       <h2>11. Required information and transaction checks</h2>
+      <p>
+        Providing an email address for Drop alerts is optional. If you do not provide it or do not consent to
+        marketing, you will not receive promotional emails, but you can still shop and use customer support.
+      </p>
       <p>
         Certain account, payment and Steam delivery information is necessary to fulfil an order. If you do not
         provide the required information, we may be unable to accept or deliver the purchase. We will identify

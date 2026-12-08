@@ -6,7 +6,7 @@ export const metadata = { title: "Cookie Policy — Coppedskins" };
 
 export default function CookiePolicyPage() {
   return (
-    <PolicyLayout title="Cookie Policy" lastUpdated="17 September 2026">
+    <PolicyLayout title="Cookie Policy" lastUpdated="8 December 2026">
       <h2>1. Who we are</h2>
       <p>
         This policy explains the use of cookies and similar device-storage technologies on{" "}
@@ -36,6 +36,12 @@ export default function CookiePolicyPage() {
       <p>
         We do not use advertising cookies, behavioural marketing tags or analytics tools to track browsing for
         audience measurement. We do not enable optional tracking merely because you continue browsing.
+      </p>
+      <p>
+        The optional Drop alerts email subscription does not change this approach. Subscribing to marketing emails
+        does not authorise advertising cookies, analytics or email tracking. Subscription records are handled as
+        described in our <Link href="/policies/privacy">Privacy Policy</Link>; the email programme does not use
+        tracking pixels for open measurement or personalised click tracking.
       </p>
       <p>
         Not every convenient feature is automatically necessary. If a function would require consent, it must remain

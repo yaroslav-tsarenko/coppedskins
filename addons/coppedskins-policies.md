@@ -1,8 +1,10 @@
 ---
 project: Coppedskins
 document_type: website_policy_pack
-version: "1.0"
+version: "1.1"
 prepared_on: "2026-09-17"
+revised_on: "2026-12-08"
+revision_scope: drop_alerts_email_marketing_and_consent
 public_language: en-GB
 internal_language: ru
 status: complete_editorial_draft_pending_implementation_verification
@@ -20,7 +22,7 @@ publication_date_token: "{{POLICY_EFFECTIVE_DATE}}"
 
 1. Каждый документ находится между `<!-- PUBLIC_DOCUMENT_START: id -->` и `<!-- PUBLIC_DOCUMENT_END: id -->`. Извлекать только содержимое между соответствующими маркерами.
 2. Размещать документы по маршрутам из таблицы ниже. Не сокращать положения о правах потребителя и не переносить в них условия старых политик автоматически.
-3. Заменить `{{POLICY_EFFECTIVE_DATE}}` единой фактической датой вступления документов в силу в формате `17 September 2026`. Дата подготовки файла не является датой публикации.
+3. При первом запуске заменить `{{POLICY_EFFECTIVE_DATE}}` единой фактической датой вступления документов в силу. При обновлении уже опубликованного комплекта менять дату только изменённых документов (для версии 1.1 — privacy и cookies), сохраняя даты остальных. Формат: `8 December 2026`. Дата подготовки файла не является датой публикации.
 4. Внутренние ссылки намеренно относительные: они должны работать и на dev-домене, и на coppedskins.com. Публичное наименование сайта и контакты — только production-реквизиты.
 5. Раздел INTERNAL в конце содержит конкретные проверки перед публикацией. Не придумывать технические процессы для заполнения неизвестных данных. При расхождении реализации и текста исправить реализацию в рамках поручения либо отметить точное расхождение владельцу.
 6. Публичные тексты — согласованный проект условий, который нужно реализовать операционно. Они не подтверждают, что техническая реализация, налоговый учёт и обработка данных уже проверены.
@@ -51,7 +53,9 @@ publication_date_token: "{{POLICY_EFFECTIVE_DATE}}"
 - Возраст: 18+.
 - Оплата: Visa и Mastercard; EUR, GBP и USD.
 - Компания не зарегистрирована для VAT. Это не является утверждением об отсутствии налоговых обязательств в других юрисдикциях.
-- Аналитика, рекламные cookies и маркетинговые email-рассылки не планируются.
+- Решение владельца от 8 December 2026: Drop alerts и маркетинговая email-рассылка остаются. Подписка добровольная, на основании отдельного согласия; покупка и регистрация не подписывают автоматически.
+- Аналитика и рекламные cookies по-прежнему не планируются. Для рассылки отключить tracking pixels и отслеживание открытий/кликов; согласие на email не считать согласием на tracking.
+- Решение оставить функцию не подтверждает, что backend подписки, отправка и отписка уже работают. Их фактический статус проверить по V15 до ответа клиенту о завершённом внедрении.
 - Названия платёжного провайдера и иных технических подрядчиков не публиковать. Категории получателей данных раскрывать. Steam, CS2 и Valve упоминаются только там, где это необходимо для описания товара, доставки и прав на обозначения.
 - Отдельная добровольная гарантия возврата доставленного скина в течение 14 дней не предоставляется. Обязательные законные права потребителя сохраняются.
 - Исключённые страны: Sudan, Democratic Republic of the Congo, Iran, Mali, Myanmar (Burma), North Korea, South Sudan, Syria, Yemen, Afghanistan, Belarus, Central African Republic, Cuba, Haiti, Iraq, Russia, Somalia, Venezuela, Zimbabwe.
@@ -224,13 +228,14 @@ The information needed depends on how you use the store. Relevant categories inc
 | Payment-related information | Payment and refund status, transaction references, billing information required for the purchase, and limited card information or dispute records where supplied to us in connection with a transaction. |
 | Technical and security information | IP address, browser or device information, request timestamps and relevant access or error records generated when you use the website. These records support operation and security, rather than marketing analytics. |
 | Support and verification information | Messages, evidence you provide about an order, and information reasonably needed to verify a request, investigate suspected misuse or resolve a complaint. |
+| Subscription information | Email address, subscription status, the wording and version of your marketing choice, when and how you subscribed, and records of confirmation, withdrawal or objection. Limited delivery, bounce or complaint information may also be processed to administer the mailing list. |
 | Agreement records | The version of purchase terms accepted and the record of any request for immediate supply and associated acknowledgement. |
 
 Please do not send passwords, authentication codes, full payment-card details or unnecessary identity documents to our support email. If further verification is needed, we will explain what information is required and how to provide it.
 
 ## 3. Where information comes from
 
-We obtain information from you when you create an account, provide delivery details, place an order or communicate with us. Technical records arise from your use of the website.
+We obtain information from you when you create an account, provide delivery details, place an order, subscribe to Drop alerts or communicate with us. Technical records arise from your use of the website.
 
 We also receive information needed to administer a transaction from parties involved in payment processing and digital delivery. This can include payment outcomes, refund or dispute notifications, and Steam account or trade information relevant to the delivery you requested. We do not treat access to a public profile as permission to collect unrelated personal information.
 
@@ -243,25 +248,33 @@ We also receive information needed to administer a transaction from parties invo
 | Keep records required by accounting, tax or other applicable law; respond to valid legal requests | Compliance with a legal obligation. |
 | Secure the website, investigate misuse, assess suspicious orders and protect accounts | Our legitimate interests in operating a reliable store and preventing fraud, balanced against your rights; legal obligations where a specific requirement applies. |
 | Establish, exercise or defend legal claims and respond to payment disputes | Our legitimate interests in resolving disputes and protecting legal rights. |
+| Send Drop alerts and promotional emails you have chosen to receive | Your consent, which you can withdraw at any time. |
+| Record marketing permission and maintain an unsubscribe or suppression record | Compliance with applicable marketing and data-protection obligations, and our legitimate interest in demonstrating permission and preventing unwanted messages. |
 | Record agreement to terms and immediate supply | Contract administration and our legitimate interest in demonstrating the transaction agreed; compliance with applicable legal record requirements. |
 
 Where we rely on legitimate interests, we consider whether the processing is necessary and whether your interests or rights override ours. You can object on grounds relating to your particular situation.
 
 An acknowledgement about immediate digital delivery is a consumer-contract requirement. It is not a blanket privacy consent.
 
-## 5. Service messages and marketing
+## 5. Service messages, Drop alerts and marketing
 
-We use your contact details for account administration, order confirmations, delivery updates, security notices, support and other necessary service communications.
+We send account, purchase, delivery, security and support messages where needed to provide our services. These are separate from optional marketing.
 
-We do not send marketing newsletters or promotional email campaigns, and we do not use advertising cookies or marketing analytics on the website. Essential operational and security records are distinct from marketing analytics.
+**Drop alerts is our optional email subscription.** If you choose to subscribe, WILDSTONE STUDIOS LTD, trading as Coppedskins, will use your email address to send news about newly listed CS2 skins, stock updates, offers and other Coppedskins promotions. Our legal basis for sending these emails is your consent.
 
-If we introduce an optional use of personal information in the future, we will first provide the relevant information and establish the required legal basis, including consent where required.
+Subscribing is not a condition of creating an account, buying an item or receiving support. We do not automatically add customers to marketing lists because they register, make a purchase, accept our Terms or receive a service email. The subscription form explains what you are signing up for and asks for a separate, affirmative choice.
+
+You can withdraw consent or object to direct marketing at any time by using the unsubscribe link included in each promotional email or by contacting info@coppedskins.com. You do not need to sign in or pay a fee to unsubscribe. We will stop marketing to you when you withdraw consent. Withdrawal does not affect the lawfulness of messages sent before withdrawal, your account or your purchases. Necessary service messages may continue.
+
+We keep a limited record of your choice to demonstrate permission and avoid sending unwanted marketing. After you unsubscribe, your address or another suitable identifier may remain on a suppression list for that purpose; it will not be used to continue promotions. We will not ask you to explain why you are unsubscribing.
+
+We do not use advertising cookies or website analytics. Drop alerts does not use tracking pixels to measure email opens or personalised tracking of link clicks. Routine sending, delivery-failure and unsubscribe records are used to administer the subscription rather than to build a behavioural profile. Consent to receive email is not consent to device tracking.
 
 ## 6. Who may receive information
 
 We share information only as needed for a relevant purpose, including with these categories of recipients:
 
-- Providers supporting website hosting, infrastructure, account functionality, transactional email and technical security.
+- Providers supporting website hosting, infrastructure, account functionality, transactional email, marketing email delivery, subscription and unsubscribe management, and technical security. Providers sending Drop alerts receive only information needed to administer that service; subscribing does not authorise their own unrelated marketing.
 - Payment processors, acquiring institutions, card issuers and card networks involved in authorising a payment, returning funds or resolving a dispute.
 - The game platform and parties providing the item or technical fulfilment, to the extent needed to transfer the purchased item and verify delivery.
 - Professional advisers, such as accountants and legal advisers, where access is necessary for their work.
@@ -285,6 +298,7 @@ We retain information only for as long as reasonably necessary for the purpose f
 - Account information is needed while an account is active; after closure, only information still needed for outstanding transactions, obligations or justified claims is retained.
 - Order, payment and refund records are retained for the accounting and tax periods applicable to the transaction and for relevant dispute or legal claim periods.
 - Delivery and agreement records are retained to administer the purchase, establish what was agreed and resolve delivery or payment disputes.
+- Subscription contact information is retained while you remain subscribed and the mailing list serves its stated purpose. We review inactive subscription records and remove information no longer needed. After withdrawal, active marketing use stops; only proportionate consent evidence and suppression information are retained for as long as needed to demonstrate compliance, handle relevant claims and honour your choice.
 - Support records are retained while an issue is open and for a proportionate period afterwards, considering the nature of the issue and any continuing claim.
 - Technical and security records are retained for the operational or investigation period they support, with longer retention only where a specific incident or obligation justifies it.
 
@@ -307,6 +321,8 @@ You can submit a request to info@coppedskins.com. We may ask for proportionate i
 You can complain to the UK Information Commissioner's Office at [ico.org.uk](https://ico.org.uk/make-a-complaint/), or to another competent data-protection authority available to you. You do not have to contact us first to exercise that right, although we welcome the opportunity to address your concern.
 
 ## 11. Required information and transaction checks
+
+Providing an email address for Drop alerts is optional. If you do not provide it or do not consent to marketing, you will not receive promotional emails, but you can still shop and use customer support.
 
 Certain account, payment and Steam delivery information is necessary to fulfil an order. If you do not provide the required information, we may be unable to accept or deliver the purchase. We will identify required fields in the relevant process.
 
@@ -344,6 +360,8 @@ Session storage generally lasts for the relevant browsing session. Persistent st
 We use device storage only where needed to provide requested store functions or another applicable legal exception permits it. Relevant functions include maintaining a login session, preserving a checkout in progress, protecting requests against abuse and recording a privacy choice where a control is provided.
 
 We do not use advertising cookies, behavioural marketing tags or analytics tools to track browsing for audience measurement. We do not enable optional tracking merely because you continue browsing.
+
+The optional Drop alerts email subscription does not change this approach. Subscribing to marketing emails does not authorise advertising cookies, analytics or email tracking. Subscription records are handled as described in our Privacy Policy; the email programme does not use tracking pixels for open measurement or personalised click tracking.
 
 Not every convenient feature is automatically necessary. If a function would require consent, it must remain disabled until that consent has been obtained. If our use changes, we will update this policy and provide the appropriate choice before activating the relevant technology.
 
@@ -801,6 +819,66 @@ No. Your purchase is a digital CS2 item delivered to your Steam account through 
 
 ---
 
+## INTERNAL — Drop alerts: форма, согласие и отписка
+
+### UI-09 — Форма подписки
+
+**Drop alerts**  
+New CS2 skins, stock updates and Coppedskins offers by email.
+
+Поле: `Email address`.
+
+Отдельный изначально пустой checkbox:
+
+> I am at least 18 and would like to receive Drop alerts, stock updates and promotional emails from WILDSTONE STUDIOS LTD, trading as Coppedskins. I can unsubscribe at any time.
+
+Сразу под checkbox:
+
+> Optional. No purchase required. Read our [Privacy Policy](/policies/privacy) for details about your information and choices.
+
+Кнопка: `Subscribe to Drop alerts`.
+
+Запрос в backend не должен создавать активную marketing subscription без подтверждённого opt-in. Общее принятие Terms, регистрация и checkbox немедленной цифровой поставки не заменяют его. Не использовать pre-ticked boxes, bundled consent или автоматический перенос покупателей в mailing list.
+
+Рекомендуемый процесс: double opt-in. Это выбранная мера подтверждения адреса, а не утверждение, что она безусловно обязательна в любой стране. До подтверждения адреса — статус pending и только нейтральное письмо подтверждения, без рекламных предложений. Если double opt-in ещё не реализован, не показывать сообщения о нём как о работающей функции.
+
+### UI-10 — Подтверждение подписки, для double opt-in
+
+После отправки формы:
+
+> Check your inbox to confirm your Drop alerts subscription. You will not receive promotional emails until you confirm.
+
+Subject: Confirm your Coppedskins Drop alerts subscription
+
+> You requested Drop alerts from Coppedskins, operated by WILDSTONE STUDIOS LTD. Confirm your email address to receive new skin announcements, stock updates and promotional offers.
+>
+> Confirm subscription
+>
+> If you did not request this, you can ignore this email. You will not be subscribed without confirmation.
+>
+> Privacy Policy: https://coppedskins.com/policies/privacy  
+> Contact: info@coppedskins.com
+
+Кнопка ведёт на уникальный ограниченный по времени confirmation link; не публиковать макет ссылки как действующий URL. Просроченный pending record удалять по утверждённому сроку; не отправлять бесконечные reminders. Confirmation GET не должен допускать случайной подписки из-за сканера ссылок: подтвердить выбор явным действием на странице.
+
+### UI-11 — Footer каждого marketing email и экран отписки
+
+> You received this email because you subscribed to Coppedskins Drop alerts.  
+> Unsubscribe · Privacy Policy  
+> WILDSTONE STUDIOS LTD · Company number 17358100  
+> Dept 6958, 196 High Road, Wood Green, London, United Kingdom, N22 8HH  
+> info@coppedskins.com
+
+`Unsubscribe` — рабочая ссылка на отписку, доступная без входа. Применить standard one-click unsubscribe headers, если их поддерживает отправляющая система. Отписка прекращает все маркетинговые email Coppedskins, а не только одну кампанию. Не требовать объяснения или принятия новых условий.
+
+После успешной обработки:
+
+> You have unsubscribed from Coppedskins marketing emails. You may still receive necessary messages about your account, orders, delivery or security.
+
+Успех показывать только после фиксации suppression. При ошибке дать понятную повторную попытку и info@coppedskins.com. Не добавлять рекламу в сервисные письма для обхода отписки.
+
+---
+
 ## INTERNAL — Проверки перед публикацией
 
 Публичные документы выше полностью написаны. Следующие пункты обозначают факты, которые нельзя подтвердить из переписки или одного просмотра сайта. Это конкретные проверки внедрения, а не разрешение придумывать данные.
@@ -820,7 +898,19 @@ No. Your purchase is a digital CS2 item delivered to your Steam account through 
 | V11 | Ограничения стран | Внедрить перечисленные ограничения в checkout и eligibility checks. Демократическую Республику Конго не путать с Республикой Конго. Не называть весь список санкционным. |
 | V12 | Платежи и возвраты | Проверить соответствие отдельных платежей и возвратов исходной карте/валюте, отсутствие кошелька, возможность выполнить обещанный срок инициирования возврата, учёт двойных списаний и card disputes. |
 | V13 | Complaints/ADR | Определить обязательства по ADR и процедуру ответа на неурегулированную жалобу. Не добавлять выдуманное членство в схеме, адрес органа или устаревшую ссылку на EU ODR. |
-| V14 | Контент сайта | Удалить Drop alerts и newsletter signup. Убрать неподтверждённые «buyer protection end to end», «verified sellers», «no hold», фиксированные неверные сроки и заявления о гарантированной мгновенной доставке. Синхронизировать About, FAQ, баннеры и карточки. |
+| V14 | Контент сайта | Сохранить Drop alerts и обновить форму по UI-09; убрать заявления об отсутствии маркетинговых рассылок. Не смешивать отсутствие рассылок с сохраняющимся отказом от advertising cookies и аналитики. Убрать неподтверждённые «buyer protection end to end», «verified sellers», «no hold», фиксированные неверные сроки и заявления о гарантированной мгновенной доставке. Синхронизировать About, FAQ, баннеры и карточки. |
+
+### V15 — Обязательная проверка Drop alerts
+
+- Проверить реальный статус формы, backend, списка подписчиков и отправки; владельцу сообщить, что активно, а что только подготовлено. Файл политик не является доказательством работы функции.
+- Реализовать UI-09 и выбранный confirmation flow; записывать адрес, источник формы, точный текст/версию согласия, время подписки/подтверждения и отзыв. Не собирать IP и device fingerprint только «на всякий случай».
+- Добавить в Privacy реальные категории получателей и страны передачи данных mailing-системы; наименование подрядчика не публиковать без необходимости, но не скрывать обязательную информацию.
+- Проверить unsubscribe end-to-end: адрес удалён из активной аудитории, добавлен в suppression, исключён из уже подготовленных отправок, при следующем импорте не подписывается заново. Проверять suppression непосредственно перед отправкой.
+- Не отправлять marketing ранее собранным адресам без доказательства действительного согласия. Смена текста политики не исправляет старый дефект согласия. Не делать массовую «переподписку» по email без самостоятельного законного основания; получать новый opt-in через сайт.
+- Выключить open pixels, индивидуальное click tracking и рекламные/аналитические интеграции по умолчанию у mailing-подрядчика. Проверить тело и ссылки тестового письма. Если tracking нужен позднее, это отдельное решение и новое раскрытие/согласие, где требуется.
+- Определить срок pending records, критерии пересмотра неактивных подписок и минимальный состав suppression list; синхронизировать с Privacy §8. Не обещать безусловное удаление всех записей сразу после отписки.
+- Проверить, что зарегистрироваться, купить и получить поддержку можно без подписки. Маркетинговое согласие и согласие на немедленную поставку независимы.
+- После внедрения заменить дату Privacy и Cookie Policy фактической датой этой редакции. Не менять дату неизменённых purchase policies автоматически. Перед повторным извлечением полного пакета назначить даты по ID вместо слепой глобальной замены токена.
 
 ### Шаблон для технического инвентаря cookies — НЕ ПУБЛИКОВАТЬ пустым
 
@@ -832,7 +922,7 @@ No. Your purchase is a digital CS2 item delivered to your Steam account through 
 ### Контроль качества после размещения
 
 - Все восемь PUBLIC_DOCUMENT-блоков извлечены без внутренних комментариев.
-- Единые реквизиты, email, дата, наименование продавца и политика возвратов на всех страницах.
+- Единые реквизиты, email, наименование продавца и политика возвратов на всех страницах; даты соответствуют фактическим версиям каждого документа.
 - Работают семь ссылок из индекса и ссылки из footer/checkout.
 - Нет остатков старого продавца, ULTRASENS, ключей как товара или физической доставки.
 - Нет добровольного «14-day return of unused skins» и абсолютного «no refunds under any circumstances».
@@ -841,14 +931,24 @@ No. Your purchase is a digital CS2 item delivered to your Steam account through 
 - Не смешаны pending authorisation, Order Confirmation, supply started, offer sent и delivery completed.
 - Нет фиктивного согласия на Privacy Policy как единственного правового основания обработки.
 - Проверены реальные cookies, transfers, automated decisions и сроки хранения; unresolved-пункты явно сообщены владельцу, а не скрыты.
-- Замена `{{POLICY_EFFECTIVE_DATE}}` выполнена только фактической датой запуска; шаблоны заказа получают реальные данные.
+- Замена `{{POLICY_EFFECTIVE_DATE}}` выполнена фактической датой публикации соответствующей редакции; даты неизменённых документов сохранены; шаблоны заказа получают реальные данные.
+
+## INTERNAL — Изменения версии 1.1 от 8 December 2026
+
+- Решение о полном отсутствии рассылок заменено добровольной подпиской Drop alerts.
+- Обновлены Privacy Policy §§2–8 и §11: данные подписчика, источник, цели и основания, подрядчики, отписка и хранение минимального suppression record.
+- Cookie Policy уточняет, что email-подписка не разрешает tracking. Рекламные cookies, аналитика и email open/click tracking не включены в согласованный объём.
+- Добавлены UI-09–UI-11 и проверка V15. Старое указание удалить подписку отменено.
+- Terms, Payment, Delivery и Refund не требуют изменения из-за добровольной бесплатной подписки; их содержание сохранено. Настоящее обновление не является новой полной проверкой всех правовых и технических условий на December 2026.
+- Восстановлена версия 1.0 из сохранённого текста задачи, поскольку прежний файл отсутствовал в папке deliverables; затем применено это обновление. Сайт и mailing backend в рамках обновления файла не изменялись.
 
 ## INTERNAL — Источники и основания редакционных решений
 
-Источники проверены при подготовке 17 September 2026. Это исследовательские ссылки для агента; не добавлять таблицу в публичные политики. Тексты являются самостоятельным проектом условий Coppedskins, а не копиями документов конкурентов. Практика конкурентов не подтверждает законность каждого их положения.
+Основные источники проверены при подготовке 17 September 2026; руководство ICO по email marketing дополнительно проверено 8 December 2026 для версии 1.1. Это исследовательские ссылки для агента; не добавлять таблицу в публичные политики. Тексты являются самостоятельным проектом условий Coppedskins, а не копиями документов конкурентов. Практика конкурентов не подтверждает законность каждого их положения.
 
 | Источник | Что использовано |
 |---|---|
+| [ICO — Electronic mail marketing rules](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/) | Обновление от 8 December 2026: отдельный opt-in, отзыв согласия, отписка и разграничение email marketing и tracking. |
 | [GOV.UK — Online selling](https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling) | Преддоговорная информация, подтверждение договора, необходимость согласия на немедленную цифровую поставку и подтверждения утраты cancellation right. |
 | [Business Companion — Digital content](https://www.businesscompanion.info/en/quick-guides/digital/digital-content) | Разделение change-of-mind cancellation и remedies за несоответствующий цифровой контент. |
 | [ICO — Right to be informed](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/) | Перечень тем privacy notice и возможность раскрытия категорий получателей. |
